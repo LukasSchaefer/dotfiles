@@ -9,7 +9,7 @@ Inspired by [Kiyoon Kim's dotfiles](https://github.com/kiyoon/dotfiles).
 **Left:** AeroSpace workspaces (only non-empty + the focused one are shown, each labeled
 with the app icons of its windows) · front app name, offset with a margin so its
 variable width doesn't shove the workspace items around.
-**Right:** CPU · RAM · keyboard layout (US | DE | DK, active one highlighted) · battery
+**Right:** CPU · RAM · keyboard layout (US | DE | DK, active one highlighted) · Tailscale (connection state, click to open) · battery
 · system menu (opens Control Center) · clock.
 
 Multi-monitor aware: SketchyBar draws a bar on every connected display, but each
