@@ -29,7 +29,7 @@ alias htop="htop --sort-key PERCENT_CPU"
 alias dotfiles="cd ~/dotfiles"
 alias dl="cd ~/Downloads"
 alias doc="cd ~/Documents"
-alias phd="cd ~/Documents/phd"
+alias obsidian="cd ~/Documents/obsidian/"
 
 # Overall important files
 alias zshrc="nvim ~/dotfiles/zsh/zshrc"
