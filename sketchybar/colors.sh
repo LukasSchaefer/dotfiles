@@ -16,6 +16,7 @@ export GREEN=0xffa3be8c            # nord14 - charging (Aurora)
 # escapes so they work under macOS's stock bash 3.2, which lacks \u/\U
 # support in $'...'. Looked up against ryanoasis/nerd-fonts glyphnames.json:
 # fa-battery_full/three_quarters/half/quarter/empty, fa-bolt, md-wifi(_off),
+# md-link (hotspot),
 # fa-clock_o, fa-microchip, fa-memory, fa-sliders, fa-keyboard.
 export ICON_BATTERY_100=$'\xef\x89\x80'
 export ICON_BATTERY_75=$'\xef\x89\x81'
@@ -25,6 +26,7 @@ export ICON_BATTERY_0=$'\xef\x89\x84'
 export ICON_BOLT=$'\xef\x83\xa7'
 export ICON_WIFI_ON=$'\xf3\xb0\x96\xa9'
 export ICON_WIFI_OFF=$'\xf3\xb0\x96\xaa'
+export ICON_HOTSPOT=$'\xf3\xb0\x8c\xb7'
 export ICON_CLOCK=$'\xef\x80\x97'
 export ICON_CPU=$'\xef\x8b\x9b'
 export ICON_RAM=$'\xee\xbf\x85'

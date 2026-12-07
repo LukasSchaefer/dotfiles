@@ -116,7 +116,7 @@ sketchybar --add item aerospace_listener left \
 # ---- Right side ----
 # Right-position items stack right-to-left (each new --add ends up to the
 # left of the previous ones), so this list is added in reverse of the
-# on-screen order: CPU, RAM, keyboard, tailscale, battery, wifi, bluetooth, clock.
+# on-screen order: CPU, RAM, keyboard, tailscale, wifi, battery, system menu, clock.
 
 # Clock: day, date, 24h time.
 sketchybar --add item clock right \
@@ -136,18 +136,6 @@ sketchybar --add item system_menu right \
 	label.drawing=off \
 	click_script="$PLUGIN_DIR/open_control_center.sh"
 
-# Wifi: connected/disconnected (no SSID - redacted by macOS since Sonoma
-# without Location permission). wifi_change is unreliable since Sonoma too,
-# so update_freq is the real driver here.
-# Commented out (not much value when almost always connected) - uncomment to
-# bring it back.
-# sketchybar --add item wifi right \
-# 	--set wifi \
-# 	update_freq=10 \
-# 	label.drawing=off \
-# 	script="$PLUGIN_DIR/wifi.sh" \
-# 	--subscribe wifi wifi_change system_woke forced
-
 # Battery: percentage + charge icon.
 sketchybar --add item battery right \
 	--set battery \
@@ -155,6 +143,21 @@ sketchybar --add item battery right \
 	label.font="$TEXT_LABEL_FONT" \
 	script="$PLUGIN_DIR/battery.sh" \
 	--subscribe battery power_source_change system_woke forced
+
+# Wifi: icon-only, shown only while connected (no SSID - redacted by macOS
+# since Sonoma without Location permission). Linked-rings icon when on a
+# personal hotspot, wifi icon otherwise. Click opens Wi-Fi settings. wifi_change is unreliable since Sonoma, so
+# update_freq is the real driver here. Added between battery and tailscale
+# so it sits just right of the tailscale icon.
+sketchybar --add item wifi right \
+	--set wifi \
+	update_freq=10 \
+	icon.padding_left=8 \
+	icon.padding_right=8 \
+	label.drawing=off \
+	script="$PLUGIN_DIR/wifi.sh" \
+	click_script="open x-apple.systempreferences:com.apple.wifi-settings-extension" \
+	--subscribe wifi wifi_change system_woke forced
 
 # Tailscale: icon-only, green = connected, yellow = starting, red = off /
 # logged out. Click opens the Tailscale app window.
